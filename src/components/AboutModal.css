@@ -1,0 +1,43 @@
+.about-modal .modal-content {
+  padding-bottom: var(--space-40);
+}
+
+.about-story {
+  font: var(--type-heading-sm);
+}
+
+.about-note {
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 640px) {
+  .about-modal {
+    width: 400px;
+  }
+
+  .about-modal .modal-content {
+    padding-bottom: var(--modal-padding);
+  }
+
+  .about-story {
+    letter-spacing: var(--tracking-tight);
+  }
+}
+
+@media (min-width: 1440px) {
+  .about-modal {
+    width: 480px;
+  }
+
+  .about-modal .modal-content {
+    --modal-padding: var(--space-40);
+  }
+
+  .about-story {
+    font: var(--type-heading-md);
+  }
+
+  .about-note {
+    font: var(--type-body-lg);
+  }
+}

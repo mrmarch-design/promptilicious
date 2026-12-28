@@ -1,0 +1,20 @@
+.gradual-blur {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 96px;
+  pointer-events: none;
+}
+
+.gradual-blur > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* Fade to the page color so white text stays readable over bright textures. */
+.gradual-blur::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, transparent, var(--color-backdrop) 50%);
+}

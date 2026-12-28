@@ -1,0 +1,62 @@
+.copy-button {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--color-bg-control);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  cursor: inherit;
+  transition: background-color var(--duration-fast) ease-out;
+}
+
+/* Extends the touch area to 44px without changing the visible size. */
+.copy-button::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+}
+
+.copy-button:not([data-status='idle']) {
+  background-color: var(--color-bg-control-hover);
+}
+
+/* The tick or cross pops in. */
+.copy-button:not([data-status='idle']) img {
+  animation: copy-icon-pop var(--duration-exit) var(--ease-enter);
+}
+
+@keyframes copy-icon-pop {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+.copy-button:disabled {
+  opacity: 0.4;
+}
+
+.copy-button:focus-visible {
+  outline: none;
+  border-color: var(--color-border-focus);
+}
+
+@media (hover: hover) {
+  .copy-button:enabled:hover {
+    background-color: var(--color-bg-control-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-button {
+    transition: none;
+  }
+
+  .copy-button:not([data-status='idle']) img {
+    animation: none;
+  }
+}

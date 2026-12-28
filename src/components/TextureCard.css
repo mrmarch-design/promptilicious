@@ -1,0 +1,130 @@
+/*
+ * Fills its grid column; the locked ratio makes height and image scale with it.
+ * This outer box stays flat so the hover area doesn't move while the surface tilts.
+ */
+.texture-card {
+  aspect-ratio: 354 / 304;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.texture-card-surface {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--space-16);
+  overflow: hidden;
+  background: var(--color-bg-control);
+  border-radius: var(--radius-card);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 200ms ease-out,
+    background-color var(--duration-fast) ease-out;
+}
+
+.texture-card-image {
+  position: absolute;
+  z-index: -1;
+  inset: 7.89% 0 18.42%;
+  overflow: hidden;
+}
+
+/* The square artwork is slightly taller than its layer, as cropped in Figma. */
+.texture-card-image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 107.14%;
+  translate: -50% -50%;
+}
+
+.texture-card-number {
+  font: var(--type-mono-sm);
+  text-align: right;
+  color: var(--color-text-secondary);
+}
+
+.texture-card-footer {
+  display: flex;
+  gap: var(--space-16);
+  align-items: center;
+}
+
+.texture-card h2 {
+  flex: 1;
+  min-width: 0;
+  font: var(--type-body-md);
+}
+
+.texture-card-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: inherit;
+}
+
+.texture-card-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.texture-card-open:focus-visible {
+  outline: none;
+}
+
+.texture-card-open:focus-visible::after {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: -1px;
+}
+
+/* Without a prompt to copy, the button's area opens the card like the rest. */
+.texture-card .copy-button:disabled {
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .texture-card:hover .texture-card-surface {
+    background-color: var(--color-bg-card-hover);
+  }
+}
+
+@media (min-width: 640px) {
+  .texture-card {
+    aspect-ratio: 348 / 304;
+  }
+}
+
+@media (min-width: 1024px) {
+  .texture-card {
+    aspect-ratio: 432 / 376;
+  }
+
+  .texture-card-surface {
+    padding: var(--space-24);
+  }
+
+  .texture-card-image {
+    inset: 8.51% 0 17.02%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .texture-card-surface {
+    transform: none;
+  }
+}

@@ -1,0 +1,95 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import closeIcon from '../assets/icons/close.svg'
+import menuIcon from '../assets/icons/menu.svg'
+import { socialLinks } from '../data/links.ts'
+import { GradualBlur } from './GradualBlur.tsx'
+import { MainItems, NavLinks, SocialDropdown } from './NavItems.tsx'
+import './NavBar.css'
+
+interface NavBarProps {
+  onAboutClick: () => void
+}
+
+function MobileMenu({ onAboutClick }: NavBarProps) {
+  const [open, setOpen] = useState(false)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  const headingId = useId()
+
+  const close = () => dialogRef.current?.close()
+
+  // The sheet only exists on mobile, so close it if the window grows past that.
+  useEffect(() => {
+    const tabletUp = window.matchMedia('(min-width: 640px)')
+    const closeOnTablet = () => {
+      if (tabletUp.matches) dialogRef.current?.close()
+    }
+    tabletUp.addEventListener('change', closeOnTablet)
+    return () => tabletUp.removeEventListener('change', closeOnTablet)
+  }, [])
+
+  return (
+    <>
+      <button
+        type="button"
+        className="nav-menu-button"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          dialogRef.current?.showModal()
+          setOpen(true)
+        }}
+      >
+        <img src={menuIcon} alt="" />
+      </button>
+
+      {/* showModal() handles focus containment, Escape and focus return. */}
+      <dialog ref={dialogRef} className="nav-sheet" aria-label="Menu" onClose={() => setOpen(false)}>
+        <div className="nav-bar">
+          <a className="nav-logo" href="/">
+            Promptilicious
+          </a>
+          <button type="button" className="nav-menu-button" aria-label="Close menu" onClick={close}>
+            <img src={closeIcon} alt="" />
+          </button>
+        </div>
+        <nav className="nav-sheet-links" aria-label="Main">
+          <ul className="nav-list nav-list-large">
+            <MainItems
+              onAboutClick={() => {
+                close()
+                onAboutClick()
+              }}
+            />
+          </ul>
+          <p id={headingId} className="nav-sheet-heading">
+            Social
+          </p>
+          <ul className="nav-list nav-list-large" aria-labelledby={headingId}>
+            <NavLinks items={socialLinks} onNavigate={close} />
+          </ul>
+        </nav>
+      </dialog>
+    </>
+  )
+}
+
+export function NavBar({ onAboutClick }: NavBarProps) {
+  return (
+    <header className="nav-header">
+      <GradualBlur />
+      <div className="nav-bar">
+        <a className="nav-logo" href="/">
+          Promptilicious
+        </a>
+        <nav className="nav-inline" aria-label="Main">
+          <ul className="nav-list">
+            <MainItems onAboutClick={onAboutClick} />
+            <SocialDropdown />
+          </ul>
+        </nav>
+        <MobileMenu onAboutClick={onAboutClick} />
+      </div>
+    </header>
+  )
+}

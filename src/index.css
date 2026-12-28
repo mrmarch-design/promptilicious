@@ -1,0 +1,112 @@
+@import './tokens.css';
+
+:root {
+  color-scheme: dark;
+  font: var(--type-body-md);
+  letter-spacing: var(--tracking-default);
+  /* Stops macOS thickening light text on dark, to match Figma. */
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-text-primary);
+  background: var(--color-bg-page);
+}
+
+html {
+  /* Stops the page shifting when a dialog hides the scrollbar. */
+  scrollbar-gutter: stable;
+}
+
+/* Lock page scroll while a modal or the mobile menu is open. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.texture-grid {
+  display: grid;
+  gap: var(--space-8);
+  max-width: 1880px;
+  margin-inline: auto;
+  padding: 0 var(--space-24) var(--space-40);
+}
+
+@media (min-width: 640px) {
+  .texture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0 var(--space-32) 80px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .texture-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-inline: var(--space-64);
+  }
+}
+
+@media (min-width: 1920px) {
+  .texture-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Content that eases in when scrolled to. See reveal.ts. */
+.reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity var(--duration-reveal) var(--ease-enter) var(--reveal-delay, 0ms),
+    translate var(--duration-reveal) var(--ease-enter) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-revealed] {
+  opacity: 1;
+  translate: none;
+}
+
+/* Used by content that is on screen when the page or menu opens. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise-distance, 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rise-distance: 0;
+  }
+
+  .reveal {
+    translate: none;
+  }
+}

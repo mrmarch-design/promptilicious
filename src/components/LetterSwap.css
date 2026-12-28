@@ -1,0 +1,76 @@
+/*
+ * The parent sets:
+ * --letter-unit     length that letter widths are multiplied by
+ * --letter-spacing  added to each letter, optional
+ * --swap-width      space a texture takes in the word
+ * --swap-size       size of the texture image, which has a small margin around the shape
+ * --swap-top        vertical centre of the texture
+ */
+.letter-swap {
+  --swap-duration: 420ms;
+
+  display: flex;
+  white-space: nowrap;
+  transition: transform var(--swap-duration) var(--ease-enter);
+}
+
+.letter {
+  --rest-width: calc(var(--letter-width) * var(--letter-unit) + var(--letter-spacing, 0px));
+
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  width: var(--rest-width);
+  transition: width var(--swap-duration) var(--ease-enter);
+}
+
+.letter[data-swapped] {
+  width: max(var(--rest-width), var(--swap-width));
+}
+
+.letter-glyph {
+  flex-shrink: 0;
+  transition:
+    opacity 200ms ease-out,
+    scale var(--swap-duration) var(--ease-enter);
+}
+
+.letter[data-swapped] .letter-glyph {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.letter-texture {
+  position: absolute;
+  top: var(--swap-top);
+  left: 50%;
+  width: var(--swap-size);
+  max-width: none;
+  height: var(--swap-size);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--turn)) scale(0.7);
+  transition:
+    opacity 200ms ease-out,
+    transform var(--swap-duration) var(--ease-enter);
+  pointer-events: none;
+}
+
+.letter[data-swapped] .letter-texture {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  /* Overshoots a little, then settles. */
+  animation: letter-texture-enter 520ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes letter-texture-enter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -20%) perspective(600px) rotateX(var(--tip-from))
+      rotate(var(--turn-from)) scale(0.5);
+  }
+
+  40% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,86 @@
+/* Design tokens from the Figma "Website" file. */
+:root {
+  /* Colors: same names as the Figma variables */
+  --color-bg-page: #000000;
+  --color-bg-elevated: #1a1a1a; /* modals, submenu, cookie notice */
+  --color-bg-control: #ffffff1a; /* cards, icon and secondary buttons */
+  --color-bg-control-hover: #ffffff33;
+  --color-text-primary: #ffffff; /* also the primary button fill */
+  --color-text-secondary: #ffffffcc;
+  --color-border-subtle: #ffffff33;
+  --color-border-focus: #ffffff;
+
+  /* Colors: hardcoded in Figma, named here */
+  --color-backdrop: #00000099; /* behind modals, with an 8px blur */
+  --color-shadow: #00000080; /* cookie notice */
+
+  /* Colors: not in Figma */
+  --color-bg-card-hover: #ffffff26;
+
+  /* Font families */
+  --font-sans: 'Google Sans Flex Variable', system-ui, sans-serif;
+  --font-mono: 'Fragment Mono', ui-monospace, monospace;
+
+  /* Type styles: weight size/line-height family. Use with `font: var(--type-…)`. */
+  --type-display-lg: 400 5rem/5.5rem var(--font-sans); /* 80/88 hero, desktop */
+  --type-display-sm: 400 3.5rem/4rem var(--font-sans); /* 56/64 hero, mobile */
+  --type-heading-lg: 400 2.5rem/3rem var(--font-sans); /* 40/48 */
+  --type-heading-md: 400 2rem/2.5rem var(--font-sans); /* 32/40 */
+  --type-heading-sm: 400 1.5rem/2rem var(--font-sans); /* 24/32, also hero subtitle */
+  --type-heading-xs: 400 1.25rem/1.5rem var(--font-sans); /* 20/24 */
+  --type-body-lg: 400 1.25rem/2rem var(--font-sans); /* 20/32 */
+  --type-body-md: 400 1rem/1.5rem var(--font-sans); /* 16/24, also buttons */
+  --type-body-sm: 400 0.875rem/1rem var(--font-sans); /* 14/16 */
+  --type-mono-lg: 400 1rem/1.5rem var(--font-mono); /* 16/24 mobile nav, large prompt */
+  --type-mono-md: 400 0.875rem/1.5rem var(--font-mono); /* 14/24 prompt text */
+  --type-mono-sm: 400 0.75rem/1rem var(--font-mono); /* 12/16 nav, numbers, legal */
+
+  /* Letter spacing */
+  --tracking-default: -0.25px;
+  --tracking-tight: -0.02em; /* About modal story, tablet and up */
+
+  /* Spacing: 8, 16 and 24 are Figma variables, the rest are hardcoded there */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+
+  /* Corner radius: control and card are Figma variables, panel is hardcoded there */
+  --radius-control: 8px; /* buttons, nav items */
+  --radius-panel: 16px; /* submenu, modal panels, compact card */
+  --radius-card: 24px; /* cards, modals */
+
+  /* Motion: from the Figma prototype, with ease-out */
+  --duration-fast: 150ms;
+
+  /* Motion: not in Figma. Things settle in gently and leave quicker. */
+  --duration-enter: 450ms;
+  --duration-exit: 220ms;
+  --duration-reveal: 700ms;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/*
+ * Squircles: approximates Figma's 60% (iOS) corner smoothing. The curve starts 1.6 times
+ * further from the corner, and the superellipse keeps the middle where a circle would be.
+ * Browsers without corner-shape show normal rounded corners.
+ */
+@supports (corner-shape: superellipse(1.78)) {
+  :root {
+    --radius-control: calc(8px * 1.6);
+    --radius-panel: calc(16px * 1.6);
+    --radius-card: calc(24px * 1.6);
+  }
+
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    corner-shape: superellipse(1.78);
+  }
+}
