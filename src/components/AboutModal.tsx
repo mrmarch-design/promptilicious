@@ -1,3 +1,4 @@
+import { track } from '../analytics.ts'
 import { contactHref } from '../data/links.ts'
 import { Modal } from './Modal.tsx'
 import './AboutModal.css'
@@ -20,7 +21,11 @@ export function AboutModal({ open, onClose }: AboutModalProps) {
         idea or two and make your creative process a little more fun. If you’d like to exchange
         ideas, talk design or just have a chat, I’d love to hear from you. Say hello anytime!
       </p>
-      <a className="button-primary" href={contactHref}>
+      <a
+        className="button-primary"
+        href={contactHref}
+        onClick={() => track('Click link', { link: 'Contact me' })}
+      >
         Contact me
       </a>
     </Modal>

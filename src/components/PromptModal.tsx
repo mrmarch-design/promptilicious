@@ -1,3 +1,4 @@
+import { track } from '../analytics.ts'
 import checkIcon from '../assets/icons/check-dark.svg'
 import copyIcon from '../assets/icons/copy-dark.svg'
 import infoIcon from '../assets/icons/info.svg'
@@ -7,8 +8,8 @@ import { Modal } from './Modal.tsx'
 import './Button.css'
 import './PromptModal.css'
 
-function CopyPromptButton({ text }: { text: string }) {
-  const { status, copy } = useCopy(text)
+function CopyPromptButton({ text, onCopied }: { text: string; onCopied: () => void }) {
+  const { status, copy } = useCopy(text, onCopied)
 
   return (
     <>
@@ -57,7 +58,10 @@ export function PromptModal({ texture, open, onClose }: PromptModalProps) {
             <img src={infoIcon} width={16} height={16} alt="" />
             For best results, use Google Nano Banana.
           </p>
-          <CopyPromptButton text={prompt} />
+          <CopyPromptButton
+            text={prompt}
+            onCopied={() => track('Copy prompt', { texture: name, from: 'modal' })}
+          />
         </div>
       </div>
     </Modal>

@@ -1,4 +1,5 @@
 import type { PointerEvent } from 'react'
+import { track } from '../analytics.ts'
 import type { TexturePrompt } from '../data/prompts.ts'
 import { revealOnScroll } from '../reveal.ts'
 import { CopyButton } from './CopyButton.tsx'
@@ -55,7 +56,11 @@ export function TextureCard({ texture, onOpen }: TextureCardProps) {
               {name}
             </button>
           </h2>
-          <CopyButton text={prompt} label={`Copy ${name} prompt`} />
+          <CopyButton
+            text={prompt}
+            label={`Copy ${name} prompt`}
+            onCopied={() => track('Copy prompt', { texture: name, from: 'card' })}
+          />
         </div>
       </div>
     </article>

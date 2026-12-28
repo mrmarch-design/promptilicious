@@ -1,3 +1,4 @@
+import { track } from '../analytics.ts'
 import { backToTopLink, socialLinks } from '../data/links.ts'
 import { revealOnScroll } from '../reveal.ts'
 import { FooterWordmark } from './FooterWordmark.tsx'
@@ -35,7 +36,12 @@ export function Footer({ onAboutClick }: { onAboutClick: () => void }) {
           <p>© 2026 Promptilicious. All rights reserved.</p>
           <p>
             Made with care by{' '}
-            <a href="http://mr-march.com" target="_blank" rel="noopener">
+            <a
+              href="http://mr-march.com"
+              target="_blank"
+              rel="noopener"
+              onClick={() => track('Click link', { link: 'Konrad Marzec' })}
+            >
               Konrad Marzec
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>

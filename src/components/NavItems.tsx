@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { track } from '../analytics.ts'
 import chevronDownIcon from '../assets/icons/chevron-down.svg'
 import { feedbackLink, socialLinks, type NavItem } from '../data/links.ts'
 import './NavItems.css'
@@ -17,7 +18,10 @@ export function NavLinks({ items, onNavigate }: NavLinksProps) {
         href={href}
         target={newTab ? '_blank' : undefined}
         rel={newTab ? 'noopener' : undefined}
-        onClick={onNavigate}
+        onClick={() => {
+          track('Click link', { link: label })
+          onNavigate?.()
+        }}
       >
         {label}
         {newTab && <span className="visually-hidden"> (opens in a new tab)</span>}

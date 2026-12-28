@@ -10,10 +10,11 @@ interface CopyButtonProps {
   text: string
   /** Accessible name, e.g. "Copy Recycled plastic prompt". */
   label: string
+  onCopied?: () => void
 }
 
-export function CopyButton({ text, label }: CopyButtonProps) {
-  const { status, copy } = useCopy(text)
+export function CopyButton({ text, label, onCopied }: CopyButtonProps) {
+  const { status, copy } = useCopy(text, onCopied)
 
   return (
     <>

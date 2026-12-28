@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { track } from './analytics.ts'
 import { AboutModal } from './components/AboutModal.tsx'
 import { Footer } from './components/Footer.tsx'
 import { Hero } from './components/Hero.tsx'
@@ -13,10 +14,14 @@ export default function App() {
   const [texture, setTexture] = useState<TexturePrompt>()
   const [promptOpen, setPromptOpen] = useState(false)
 
-  const openAbout = () => setAboutOpen(true)
+  const openAbout = () => {
+    setAboutOpen(true)
+    track('Open about')
+  }
   const openPrompt = (next: TexturePrompt) => {
     setTexture(next)
     setPromptOpen(true)
+    track('Open prompt', { texture: next.name })
   }
 
   return (
