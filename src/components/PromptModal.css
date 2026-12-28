@@ -2,10 +2,9 @@
 .prompt-modal {
   --modal-height: 744px;
   --preview-height: 240px;
-  /* Everything in the modal except the preview, with the prompt at its shortest. */
-  --preview-reserve: 416px;
+  --preview-max: calc(var(--sheet-max-height) - 432px);
 
-  height: min(var(--modal-height), 100dvh - var(--space-24));
+  height: min(var(--modal-height), var(--sheet-max-height));
 }
 
 .prompt-modal .modal-content {
@@ -33,7 +32,7 @@
 
 /* Gets shorter on small screens so the copy button stays visible. */
 .prompt-preview {
-  height: clamp(120px, 100dvh - var(--preview-reserve), var(--preview-height));
+  height: clamp(104px, var(--preview-max), var(--preview-height));
 }
 
 /* The square artwork is larger than the preview, as cropped in Figma. */
@@ -148,7 +147,7 @@
   .prompt-modal {
     --modal-height: 776px;
     --preview-height: 320px;
-    --preview-reserve: 448px;
+    --preview-max: calc(100dvh - 448px);
 
     width: min(704px, 100vw - 2 * var(--space-32));
     height: min(var(--modal-height), 100dvh - 2 * var(--space-32));

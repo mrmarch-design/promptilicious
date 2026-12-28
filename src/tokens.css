@@ -65,6 +65,11 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
+/* Focus rings are for keyboard use. See trackInput.ts. */
+:root[data-pointer] {
+  --color-border-focus: transparent;
+}
+
 /*
  * Squircles: approximates Figma's 60% (iOS) corner smoothing. The curve starts 1.6 times
  * further from the corner, and the superellipse keeps the middle where a circle would be.

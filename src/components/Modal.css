@@ -1,7 +1,13 @@
+/*
+ * iOS Safari colours the area behind its address bar like the sheet above it, but only
+ * if the sheet is less than 90% of the screen height.
+ */
 .modal {
+  --sheet-max-height: 88dvh;
+
   width: 100%;
   max-width: none;
-  max-height: calc(100dvh - var(--space-24));
+  max-height: var(--sheet-max-height);
   margin: auto 0 0;
   padding: 0;
   overflow-y: auto;
@@ -138,6 +144,7 @@
 
 @media (min-width: 640px) {
   .modal {
+    max-height: calc(100dvh - var(--space-24));
     margin: auto;
     border-radius: var(--radius-card);
     opacity: 0;
