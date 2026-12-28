@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: raw wool and cotton fibre, loosely matted and unspun, compact low-pile surface with soft, uneven lumps, slightly coarse curly fibres tangled through the denser patches, a few fine stray hairs along the edges, fully matte with no specular shine, soft light scattering through the thin outer fibres, clean whitish tone, soft white with a hint of ivory, deepening only slightly to pale oatmeal white in the recesses, sparse accents of curled bright orange (#FD6500) plastic strips, small teal scraps and fine sky blue (#6BD3FD) fibre bursts caught in the surface, lightweight, softly felted texture
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

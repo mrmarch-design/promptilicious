@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Thick, tufted leather cushion. The surface has a heavy pebbled grain, with raised, irregular bumps. The grain is boldest across the fullest areas and stretches smoother towards the seams and buttons. Plump, overstuffed sections are pulled tight by small, round buttons covered in the same leather, with soft pleats and tension folds radiating from each one. The colour is yellow. Satin-matte finish with a soft, low sheen on the raised grain and no wet or mirror-like gloss. It feels supple, dense and springy, clean and new, with no cracks, scuffs or visible stitching.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

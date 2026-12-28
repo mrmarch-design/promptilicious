@@ -10,7 +10,7 @@ export const copyMessages: Record<CopyStatus, string> = {
 }
 
 /** Copies text and reports the result for 1.5 seconds. */
-export function useCopy(text?: string) {
+export function useCopy(text: string) {
   const [status, setStatus] = useState<CopyStatus>('idle')
 
   useEffect(() => {
@@ -20,7 +20,6 @@ export function useCopy(text?: string) {
   }, [status])
 
   async function copy() {
-    if (!text) return
     try {
       await navigator.clipboard.writeText(text)
       setStatus('copied')

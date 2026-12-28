@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Hand-shaped terracotta clay, like modelling clay left to dry. The surface is thin and uneven, so uneven that the shape is barely recognisable. Fine fingerprint ridges, shallow smudges and tiny pits show where it was pressed and smoothed by hand. The colour is a mix of hex: #02508E and hex: #87D8F8. Mostly matte and dry.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Densely beaded champagne-gold surface, thousands of tiny spherical glass microbeads packed edge to edge in a tight, slightly irregular single layer, mostly translucent pale gold and warm honey beads with a silvery lined shimmer, interspersed with slightly larger opaque ivory and cream pearl beads scattered singly and in loose clusters, smooth polished bead faces each holding a small crisp pinpoint highlight, fine shadowed gaps between beads revealing a warm beige base, beads following the form and wrapping continuously across flat planes and deep recesses, crisp folded edges trimmed with a thin clear glossy resin-like line, tonal range from pale cream and champagne to soft bronze in the shadows, tactile pebbled couture-embroidery texture, luminous pearlescent sheen, soft warm diffused studio lighting, shallow depth of field, macro detail, photorealistic
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

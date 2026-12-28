@@ -23,13 +23,8 @@
   outline-offset: 2px;
 }
 
-.button-primary:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 @media (hover: hover) {
-  .button-primary:not(:disabled):hover {
+  .button-primary:hover {
     opacity: 0.88;
   }
 }

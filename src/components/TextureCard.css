@@ -92,11 +92,6 @@
   outline-offset: -1px;
 }
 
-/* Without a prompt to copy, the button's area opens the card like the rest. */
-.texture-card .copy-button:disabled {
-  pointer-events: none;
-}
-
 @media (hover: hover) {
   .texture-card:hover .texture-card-surface {
     background-color: var(--color-bg-card-hover);

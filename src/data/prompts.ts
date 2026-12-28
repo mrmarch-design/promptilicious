@@ -5,21 +5,12 @@ export interface TexturePrompt {
   number: string
   name: string
   image: string
-  /** The exact text placed on the clipboard. Copying is disabled until it is set. */
-  prompt?: string
+  /** The exact text placed on the clipboard. */
+  prompt: string
 }
 
-// TODO: add the missing prompts.
-const textures: Omit<TexturePrompt, 'id' | 'image'>[] = [
-  {
-    number: '001',
-    name: 'Recycled plastic',
-    prompt: `Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
-
-Material: Injection-moulded recycled plastic with a marbled, hand-mixed look. Neon, soft orange and pink swirl together in smoky, fluid streaks, as if two melted plastics were folded into each other and set mid-flow. Blends are mostly soft and cloudy, with a few sharper wisps and feathered veins. The colour runs through the full thickness of the plastic, not just the surface. Smooth finish with a slightly waxy feel, broad soft highlights and no mirror-like gloss. Mostly opaque, with a hint of translucency. Solid, chunky and lightweight, with rounded edges, shallow recessed panels and softly raised details. Small, honest moulding marks are visible: a fine seam line along the side, slight ripples, and tiny dents and uneven edges. Clean and new, with no scratches, dirt or speckles.
-
-Composition: The logo floats centred, with generous empty space around it. View it from just top, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.`,
-  },
+const textures: Omit<TexturePrompt, 'id' | 'image' | 'prompt'>[] = [
+  { number: '001', name: 'Recycled plastic' },
   { number: '002', name: 'Jersey knit' },
   { number: '003', name: 'Jelly-like glass' },
   { number: '004', name: 'Translucent plastic' },
@@ -78,9 +69,18 @@ const images = import.meta.glob<string>('../assets/textures/*.webp', {
   import: 'default',
 })
 
+/** Every prompt in data/prompts, keyed by path. File names match the texture id. */
+const texts = import.meta.glob<string>('./prompts/*.txt', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
+
 export const prompts: TexturePrompt[] = textures.map((texture) => {
   const id = texture.name.toLowerCase().replaceAll(' ', '-')
   const image = images[`../assets/textures/${id}.webp`]
   if (!image) throw new Error(`Missing image: src/assets/textures/${id}.webp`)
-  return { ...texture, id, image }
+  const prompt = texts[`./prompts/${id}.txt`]?.trim()
+  if (!prompt) throw new Error(`Missing prompt: src/data/prompts/${id}.txt`)
+  return { ...texture, id, image, prompt }
 })

@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: dry powdery mineral surface, crumbly and granular like compacted pigment or a bath bomb, covered in tiny raised nodules, clumps and scattered pits, vivid saturated pink, soft cloudy patches of slightly lighter tangerine and deeper burnt orange blending into each other, chalky matte finish with no shine, rough bumpy relief gathering into low ridges and smoothing out in places, soft grazing side light bringing out every grain, bright warm orange highlights, rich red-orange shadows that stay saturated and never turn brown or grey, porous, dusty and tactile
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Don't change the size. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

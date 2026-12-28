@@ -36,17 +36,13 @@
   }
 }
 
-.copy-button:disabled {
-  opacity: 0.4;
-}
-
 .copy-button:focus-visible {
   outline: none;
   border-color: var(--color-border-focus);
 }
 
 @media (hover: hover) {
-  .copy-button:enabled:hover {
+  .copy-button:hover {
     background-color: var(--color-bg-control-hover);
   }
 }

@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Glossy, translucent jelly-like glass, like a polished resin charm or hard candy. The main body is rose pink, shifting from deeper raspberry in the thicker areas to pale lilac-pink where light passes through. Colour is suspended inside the material, with soft, cloudy gradients and a gentle inner glow. The form is plump and inflated, with smooth, rounded edges and a liquid, freshly poured look. A domed, pearl-like bead sits in the centre, in milky pistachio green fading to creamy white at the bottom, more opaque than the pink around it. The surface is perfectly smooth and wet-looking, with small, sharp white highlights and curved reflections that follow the contours. Edges show bright, thin rims of light and a few darker burgundy refraction lines, giving a sense of thickness. Clean and flawless, with no bubbles, scratches or texture.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable while one side and the underside show its thickness. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

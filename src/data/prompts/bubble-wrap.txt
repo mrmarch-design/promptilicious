@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: clear plastic bubble wrap, thin, flexible polyethylene film with evenly spaced rows of very small, round air bubbles, raised, flat-topped domes with crisp circular rims, some bubbles full and taut, others dented, creased or partly deflated, fine wrinkles and soft puckering across the bubble tops, smooth, slightly hazy film between the bubbles, semi-transparent with a dark tone showing through from beneath, glossy finish with sharp, broken highlights along the rims and creases, subtle light refraction inside each bubble, neutral smoky grey and silver tones, cool steel-blue tints in the shaded areas, charcoal depths, lightweight, tactile, regular pattern with natural imperfections
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

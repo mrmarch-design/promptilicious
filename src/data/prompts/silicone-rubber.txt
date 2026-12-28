@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Smooth black silicone rubber or soft-touch moulded plastic, like the casing of a premium tech product. The surface is divided into a precise geometric pattern of kites, diamonds and triangles by narrow, rounded grooves. The grooves are evenly wide and shallow, meeting in star-shaped junctions with small, softly dished centres. Visible texture, scratches, dust, fingerprints. The panels between them are gently curved, with crisp but slightly softened edges. The colour is a uniform deep black, lifting to charcoal and cool grey only where light hits it. Satin-matte finish with broad, blurred highlights that fade smoothly across each panel, and thin, brighter glints along the groove edges. Fully opaque, dense and seamless, as if moulded in one piece.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

@@ -7,7 +7,7 @@ import { Modal } from './Modal.tsx'
 import './Button.css'
 import './PromptModal.css'
 
-function CopyPromptButton({ text }: { text?: string }) {
+function CopyPromptButton({ text }: { text: string }) {
   const { status, copy } = useCopy(text)
 
   return (
@@ -16,7 +16,6 @@ function CopyPromptButton({ text }: { text?: string }) {
         type="button"
         className="button-primary prompt-copy"
         data-status={status}
-        disabled={!text}
         onClick={copy}
       >
         {status !== 'failed' && (
@@ -50,7 +49,7 @@ export function PromptModal({ texture, open, onClose }: PromptModalProps) {
         </div>
         <div className="prompt-text">
           <div className="prompt-scroll" role="region" aria-label="Prompt" tabIndex={0}>
-            <p>{prompt ?? 'This prompt is coming soon.'}</p>
+            <p>{prompt}</p>
           </div>
         </div>
         <div className="prompt-actions">

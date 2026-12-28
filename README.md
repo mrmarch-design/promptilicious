@@ -21,6 +21,7 @@ npm run dev
 ## Adding a prompt
 
 1. Add a square, transparent WebP to `src/assets/textures/`, named after the texture (`jersey-knit.webp` for "Jersey knit").
-2. Add an entry with its `number`, `name` and `prompt` to `src/data/prompts.ts`.
+2. Add the prompt as a text file with the same name to `src/data/prompts/` (`jersey-knit.txt`).
+3. Add an entry with its `number` and `name` to `src/data/prompts.ts`.
 
-Without a `prompt`, the card shows with its copy button disabled.
+To change a prompt, edit its text file.

@@ -7,8 +7,7 @@ import './CopyButton.css'
 const icons: Record<CopyStatus, string> = { idle: copyIcon, copied: checkIcon, failed: closeIcon }
 
 interface CopyButtonProps {
-  /** The button is disabled while there is nothing to copy. */
-  text?: string
+  text: string
   /** Accessible name, e.g. "Copy Recycled plastic prompt". */
   label: string
 }
@@ -23,7 +22,6 @@ export function CopyButton({ text, label }: CopyButtonProps) {
         className="copy-button"
         data-status={status}
         aria-label={label}
-        disabled={!text}
         onClick={copy}
       >
         <img src={icons[status]} width={16} height={16} alt="" />

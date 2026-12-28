@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Rugged natural rock overgrown with living moss and clustered alpine blooms. The stone is coarse and weathered, with a craggy, granular surface in pale silver-grey and chalky white, broken by dark charcoal veins and deep shadowed crevices. Plush cushion moss spreads over it in dense, velvety mounds, with fine fibrous tips shifting from deep olive to bright chartreuse. Tight clusters of tiny, papery blossoms spill along the edges in hot pink, magenta, soft lilac and burnt orange, with one pale pink, waxy-petalled bloom with a glowing amber centre. Thin russet stems and dried, rust-toned sprigs thread through the moss. Textures layer from rough mineral to spongy moss to delicate, slightly translucent petals. Soft diffused daylight, gentle rim glow on the petals and moss tips, shallow depth of field, macro botanical detail, saturated organic palette.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.

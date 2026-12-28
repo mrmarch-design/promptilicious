@@ -1,0 +1,13 @@
+Use the uploaded logo as the exact shape. Turn it into one 3D object. Do not distort, stretch, warp, redraw, simplify or reinterpret the logo. Only add depth and material.
+
+Material: Thin, clear inflatable plastic film, like a transparent balloon or air-filled packaging. The skin is colourless and semi-transparent, with a milky, frosted haze that lets the background colour show through. It looks clearer where the film faces the viewer and whiter at the edges and where layers overlap. The forms are plump and air-filled, pulled tight across the widest areas and gathered at the joins. Fine, sharp wrinkles radiate from every seam and pinch point, with small puckers along the heat-sealed edges and looser, crumpled folds at the thin tips. The surface is smooth and glossy, with crisp white highlights along the creases and softer, cloudy reflections across the rounded areas. The film feels lightweight, delicate and crinkly, with no visible thickness, colour tint, print or texture. Any small solid details are smooth, glossy and opaque.
+
+Composition: The logo floats centred, with generous empty space around it. View it from just above, so the front face stays dominant and instantly readable while one side and the underside show its thickness. Long telephoto lens, minimal perspective, the whole object in sharp focus.
+
+Visual direction: Playful, premium editorial with the energy of a contemporary art pop-up. The subject is treated as an oversized, collectable sculpture: part gallery installation, part fashion magazine cover.
+
+Lighting: Bright, high-key studio lighting from large, diffused sources, slightly stronger from above and the upper left. Very soft and even, with low contrast and no harsh highlights. Shading is gentle. Soft contact shadows appear only where the forms overlap, adding depth. Clean background with no visible cast shadow.
+
+Modify / Add: Add depth, a very small edge bevel. Do not close the gaps, thicken the necks, separate the parts or turn the logo into a letter. No extra text, no shadows. Black background color.
+
+Output: Photorealistic 3D render in the style of Redshift for Cinema 4D, physically based materials, ray-traced refraction and reflections, 1:1 aspect ratio, 4K, clean edges, no grain.
