@@ -1,0 +1,33 @@
+/* The dot that replaces the mouse cursor. See cursor.ts. */
+.cursor {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px; /* centers it on the pointer */
+  padding: 0;
+  background: #ffffff;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  pointer-events: none;
+  transition: scale var(--duration-fast) ease-out;
+}
+
+/* Over something clickable, in place of the hand cursor. */
+.cursor[data-active] {
+  scale: 1.5;
+  /* Blending white this way inverts whatever is underneath. */
+  mix-blend-mode: difference;
+}
+
+:root[data-cursor],
+:root[data-cursor] * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    transition: none;
+  }
+}
