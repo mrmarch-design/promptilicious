@@ -1,0 +1,42 @@
+.star-buddy {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.star-buddy-body {
+  fill: currentColor;
+}
+
+.star-buddy-eye {
+  fill: var(--color-bg-page);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-buddy-blink 9s linear infinite;
+}
+
+/* Three blinks at uneven gaps, the last two close together, so it doesn't feel like a loop. */
+@keyframes star-buddy-blink {
+  0%,
+  29%,
+  31%,
+  78%,
+  80%,
+  81%,
+  83%,
+  100% {
+    transform: none;
+  }
+
+  30%,
+  79%,
+  82% {
+    transform: scaleY(0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-buddy-eye {
+    animation: none;
+  }
+}

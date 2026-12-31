@@ -4,10 +4,20 @@ import menuIcon from '../assets/icons/menu.svg'
 import { socialLinks } from '../data/links.ts'
 import { GradualBlur } from './GradualBlur.tsx'
 import { MainItems, NavLinks, SocialDropdown } from './NavItems.tsx'
+import { StarBuddy } from './StarBuddy.tsx'
 import './NavBar.css'
 
 interface NavBarProps {
   onAboutClick: () => void
+}
+
+function Logo() {
+  return (
+    <a className="nav-logo" href="/">
+      <StarBuddy />
+      Promptilicious
+    </a>
+  )
 }
 
 function MobileMenu({ onAboutClick }: NavBarProps) {
@@ -46,9 +56,7 @@ function MobileMenu({ onAboutClick }: NavBarProps) {
       {/* showModal() handles focus containment, Escape and focus return. */}
       <dialog ref={dialogRef} className="nav-sheet" aria-label="Menu" onClose={() => setOpen(false)}>
         <div className="nav-bar">
-          <a className="nav-logo" href="/">
-            Promptilicious
-          </a>
+          <Logo />
           <button type="button" className="nav-menu-button" aria-label="Close menu" onClick={close}>
             <img src={closeIcon} alt="" />
           </button>
@@ -79,9 +87,7 @@ export function NavBar({ onAboutClick }: NavBarProps) {
     <header className="nav-header">
       <GradualBlur />
       <div className="nav-bar">
-        <a className="nav-logo" href="/">
-          Promptilicious
-        </a>
+        <Logo />
         <nav className="nav-inline" aria-label="Main">
           <ul className="nav-list">
             <MainItems onAboutClick={onAboutClick} />

@@ -30,7 +30,9 @@ html {
 .nav-logo {
   display: flex;
   align-items: center;
+  gap: var(--space-8);
   height: 48px;
+  letter-spacing: 0;
   color: inherit;
   text-decoration: none;
   border-radius: var(--radius-control);
