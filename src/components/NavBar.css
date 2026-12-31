@@ -1,7 +1,9 @@
 /* Mobile first: tablet from 640px, desktop from 1024px. */
 .nav-header {
   position: sticky;
-  top: 0;
+  /* Off the top edge, or iOS Safari paints a solid bar behind its status bar. See GradualBlur.css. */
+  top: var(--space-8);
+  margin-block: var(--space-8);
   z-index: 10;
 }
 
@@ -24,6 +26,7 @@ html {
 .nav-header > .nav-bar {
   --rise-distance: 0;
 
+  height: 48px;
   animation: rise-in var(--duration-reveal) var(--ease-enter) backwards;
 }
 

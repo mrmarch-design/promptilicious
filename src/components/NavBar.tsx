@@ -84,18 +84,20 @@ function MobileMenu({ onAboutClick }: NavBarProps) {
 
 export function NavBar({ onAboutClick }: NavBarProps) {
   return (
-    <header className="nav-header">
+    <>
       <GradualBlur />
-      <div className="nav-bar">
-        <Logo />
-        <nav className="nav-inline" aria-label="Main">
-          <ul className="nav-list">
-            <MainItems onAboutClick={onAboutClick} />
-            <SocialDropdown />
-          </ul>
-        </nav>
-        <MobileMenu onAboutClick={onAboutClick} />
-      </div>
-    </header>
+      <header className="nav-header">
+        <div className="nav-bar">
+          <Logo />
+          <nav className="nav-inline" aria-label="Main">
+            <ul className="nav-list">
+              <MainItems onAboutClick={onAboutClick} />
+              <SocialDropdown />
+            </ul>
+          </nav>
+          <MobileMenu onAboutClick={onAboutClick} />
+        </div>
+      </header>
+    </>
   )
 }

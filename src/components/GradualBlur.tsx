@@ -2,16 +2,16 @@ import './GradualBlur.css'
 
 /** Blur in px per layer, from the bottom edge up. They stack, so the top is strongest. */
 const layers = [0.5, 1, 2, 4, 8, 16]
+const LAYER_STEP = 96 / layers.length
 
-/** Decorative blur that builds up towards the top edge of its positioned parent. */
+/** Decorative blur that builds up towards the top of the screen, behind the nav. */
 export function GradualBlur() {
   return (
     <div className="gradual-blur" aria-hidden="true">
       {layers.map((radius, index) => {
-        const start = (index / layers.length) * 100
-        const end = ((index + 1) / layers.length) * 100
+        const start = index * LAYER_STEP
         const blur = `blur(${radius}px)`
-        const mask = `linear-gradient(to top, transparent ${start}%, #000 ${end}%)`
+        const mask = `linear-gradient(to top, transparent ${start}px, #000 ${start + LAYER_STEP}px)`
         return (
           <div
             key={radius}

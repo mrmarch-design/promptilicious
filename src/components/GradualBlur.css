@@ -1,20 +1,36 @@
 .gradual-blur {
-  position: absolute;
+  --blur-overshoot: 0px;
+
+  position: fixed;
   inset: 0 0 auto;
-  z-index: -1;
+  z-index: 9; /* just below the nav */
   height: 96px;
   pointer-events: none;
 }
 
-.gradual-blur > div {
+.gradual-blur > div,
+.gradual-blur::after {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--blur-overshoot)) 0 auto;
+  height: calc(96px + var(--blur-overshoot));
 }
 
 /* Fade to the page color so white text stays readable over bright textures. */
 .gradual-blur::after {
   content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, transparent, var(--color-backdrop) 50%);
+  background: linear-gradient(to top, transparent, var(--color-backdrop) 48px);
+}
+
+/*
+ * iOS Safari shows the page behind its status bar, unless something as wide as the screen is
+ * pinned to the top edge: then it paints a solid bar there. It skips elements that are taller
+ * than the screen and ignore touches, so this is one, and the blur reaches up behind the bar.
+ * The nav itself stays 8px below the edge (see NavBar.css).
+ */
+@supports (-webkit-touch-callout: none) {
+  .gradual-blur {
+    --blur-overshoot: 64px;
+
+    height: 120lvh;
+  }
 }
