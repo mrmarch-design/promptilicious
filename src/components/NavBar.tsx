@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import closeIcon from '../assets/icons/close.svg'
 import menuIcon from '../assets/icons/menu.svg'
 import { socialLinks } from '../data/links.ts'
+import { dismiss } from '../dismiss.ts'
 import { GradualBlur } from './GradualBlur.tsx'
 import { MainItems, NavLinks, SocialDropdown } from './NavItems.tsx'
 import { StarBuddy } from './StarBuddy.tsx'
@@ -25,7 +26,7 @@ function MobileMenu({ onAboutClick }: NavBarProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const headingId = useId()
 
-  const close = () => dialogRef.current?.close()
+  const close = () => void dismiss(dialogRef.current)
 
   // The sheet only exists on mobile, so close it if the window grows past that.
   useEffect(() => {
@@ -54,7 +55,16 @@ function MobileMenu({ onAboutClick }: NavBarProps) {
       </button>
 
       {/* showModal() handles focus containment, Escape and focus return. */}
-      <dialog ref={dialogRef} className="nav-sheet" aria-label="Menu" onClose={() => setOpen(false)}>
+      <dialog
+        ref={dialogRef}
+        className="nav-sheet"
+        aria-label="Menu"
+        onClose={() => setOpen(false)}
+        onCancel={(event) => {
+          event.preventDefault()
+          close()
+        }}
+      >
         <div className="nav-bar">
           <Logo />
           <button type="button" className="nav-menu-button" aria-label="Close menu" onClick={close}>
@@ -65,7 +75,8 @@ function MobileMenu({ onAboutClick }: NavBarProps) {
           <ul className="nav-list nav-list-large">
             <MainItems
               onAboutClick={() => {
-                close()
+                // Right away, so focus goes back to the menu button before the modal takes it.
+                dialogRef.current?.close()
                 onAboutClick()
               }}
             />

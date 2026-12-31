@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import closeIcon from '../assets/icons/close.svg'
+import { dismiss } from '../dismiss.ts'
 import './Modal.css'
 
 interface ModalProps {
@@ -28,8 +29,13 @@ export function Modal({
   // showModal() handles focus containment, Escape and focus return.
   useEffect(() => {
     const dialog = dialogRef.current
-    if (open && !dialog?.open) dialog?.showModal()
-    if (!open) dialog?.close()
+    if (!dialog) return
+    if (open) {
+      delete dialog.dataset.closing
+      if (!dialog.open) dialog.showModal()
+    } else {
+      void dismiss(dialog)
+    }
   }, [open])
 
   return (
@@ -38,6 +44,11 @@ export function Modal({
       className={`modal ${className}`}
       aria-label={label}
       onClose={onClose}
+      // Escape would close it without the transition.
+      onCancel={(event) => {
+        event.preventDefault()
+        onClose()
+      }}
       // The content fills the dialog, so only the backdrop targets the dialog itself.
       // Checking the press too keeps the modal open when a text selection ends outside it.
       onMouseDown={(event) => {

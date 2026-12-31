@@ -1,6 +1,4 @@
 .gradual-blur {
-  --blur-overshoot: 0px;
-
   position: fixed;
   inset: 0 0 auto;
   z-index: 9; /* just below the nav */
@@ -8,29 +6,51 @@
   pointer-events: none;
 }
 
-.gradual-blur > div,
-.gradual-blur::after {
+.gradual-blur-layers {
+  --blur-height: 96px;
+
+  height: 100%;
+}
+
+.gradual-blur-layers > div,
+.gradual-blur-layers::after {
   position: absolute;
-  inset: calc(-1 * var(--blur-overshoot)) 0 auto;
-  height: calc(96px + var(--blur-overshoot));
+  inset: auto 0 0;
+  height: var(--blur-height);
 }
 
 /* Fade to the page color so white text stays readable over bright textures. */
-.gradual-blur::after {
+.gradual-blur-layers::after {
   content: '';
   background: linear-gradient(to top, transparent, var(--color-backdrop) 48px);
 }
 
 /*
- * iOS Safari shows the page behind its status bar, unless something as wide as the screen is
- * pinned to the top edge: then it paints a solid bar there. It skips elements that are taller
- * than the screen and ignore touches, so this is one, and the blur reaches up behind the bar.
- * The nav itself stays 8px below the edge (see NavBar.css).
+ * iOS 26 Safari shows the page behind its status bar, and the blur should cover that too.
+ * Two of its rules are in the way:
+ *
+ * - Something as wide as the screen that is pinned to the top edge gets a solid bar above it.
+ *   Elements that are taller than the screen and ignore touches are skipped, so the layers sit
+ *   at the bottom of a box that reaches far above the screen. The nav itself stays 8px below
+ *   the edge (see NavBar.css).
+ * - Pinned elements are cut off at the status bar, except sticky ones in a parent with its own
+ *   compositing layer. So the outer box spans the page with a transform, and the inner sticks.
  */
 @supports (-webkit-touch-callout: none) {
   .gradual-blur {
-    --blur-overshoot: 64px;
+    --box-height: 120lvh;
 
-    height: 120lvh;
+    position: absolute;
+    inset: calc(96px - var(--box-height)) 0 0;
+    height: auto;
+    transform: translateZ(0);
+  }
+
+  .gradual-blur-layers {
+    --blur-height: 160px; /* 64px more, for the status bar */
+
+    position: sticky;
+    top: calc(96px - var(--box-height));
+    height: var(--box-height);
   }
 }

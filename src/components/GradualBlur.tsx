@@ -8,22 +8,24 @@ const LAYER_STEP = 96 / layers.length
 export function GradualBlur() {
   return (
     <div className="gradual-blur" aria-hidden="true">
-      {layers.map((radius, index) => {
-        const start = index * LAYER_STEP
-        const blur = `blur(${radius}px)`
-        const mask = `linear-gradient(to top, transparent ${start}px, #000 ${start + LAYER_STEP}px)`
-        return (
-          <div
-            key={radius}
-            style={{
-              backdropFilter: blur,
-              WebkitBackdropFilter: blur,
-              maskImage: mask,
-              WebkitMaskImage: mask,
-            }}
-          />
-        )
-      })}
+      <div className="gradual-blur-layers">
+        {layers.map((radius, index) => {
+          const start = index * LAYER_STEP
+          const blur = `blur(${radius}px)`
+          const mask = `linear-gradient(to top, transparent ${start}px, #000 ${start + LAYER_STEP}px)`
+          return (
+            <div
+              key={radius}
+              style={{
+                backdropFilter: blur,
+                WebkitBackdropFilter: blur,
+                maskImage: mask,
+                WebkitMaskImage: mask,
+              }}
+            />
+          )
+        })}
+      </div>
     </div>
   )
 }

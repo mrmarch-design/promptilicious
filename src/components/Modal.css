@@ -23,26 +23,23 @@
   backdrop-filter: blur(8px);
 }
 
-/* These rules are the closed state, so their timing is used when closing. */
+/* These rules are the closed state, so their timing is used when closing. See dismiss.ts. */
 .modal {
+  --modal-exit: 350ms; /* the sheet has a long way to go */
+
   translate: 0 100%;
   transition:
-    opacity var(--duration-exit) var(--ease-exit),
-    translate var(--duration-exit) var(--ease-exit),
-    scale var(--duration-exit) var(--ease-exit),
-    display var(--duration-exit) allow-discrete,
-    overlay var(--duration-exit) allow-discrete;
+    opacity var(--modal-exit) var(--ease-exit),
+    translate var(--modal-exit) var(--ease-exit),
+    scale var(--modal-exit) var(--ease-exit);
 }
 
 .modal::backdrop {
   opacity: 0;
-  transition:
-    opacity var(--duration-exit) ease-out,
-    display var(--duration-exit) allow-discrete,
-    overlay var(--duration-exit) allow-discrete;
+  transition: opacity var(--modal-exit) ease-out;
 }
 
-.modal[open] {
+.modal[open]:not([data-closing]) {
   opacity: 1;
   translate: 0 0;
   scale: 1;
@@ -50,17 +47,17 @@
   transition-timing-function: var(--ease-enter);
 }
 
-.modal[open]::backdrop {
+.modal[open]:not([data-closing])::backdrop {
   opacity: 1;
   transition-duration: var(--duration-enter);
 }
 
 @starting-style {
-  .modal[open] {
+  .modal[open]:not([data-closing]) {
     translate: 0 100%;
   }
 
-  .modal[open]::backdrop {
+  .modal[open]:not([data-closing])::backdrop {
     opacity: 0;
   }
 }
@@ -144,6 +141,8 @@
 
 @media (min-width: 640px) {
   .modal {
+    --modal-exit: var(--duration-exit);
+
     max-height: calc(100dvh - var(--space-24));
     margin: auto;
     border-radius: var(--radius-card);
@@ -158,7 +157,7 @@
   }
 
   @starting-style {
-    .modal[open] {
+    .modal[open]:not([data-closing]) {
       opacity: 0;
       translate: 0 16px;
       scale: 0.96;
@@ -181,7 +180,7 @@
 /* Fade only, without movement. */
 @media (prefers-reduced-motion: reduce) {
   .modal,
-  .modal[open] {
+  .modal[open]:not([data-closing]) {
     translate: none;
     scale: none;
   }
@@ -195,7 +194,7 @@
   }
 
   @starting-style {
-    .modal[open] {
+    .modal[open]:not([data-closing]) {
       opacity: 0;
       translate: none;
       scale: none;

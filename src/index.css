@@ -36,6 +36,11 @@ body {
   margin: 0;
 }
 
+/* The nav blur spans the page on iOS. See GradualBlur.css. */
+#root {
+  position: relative;
+}
+
 h1,
 h2,
 p {

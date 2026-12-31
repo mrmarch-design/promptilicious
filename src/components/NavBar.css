@@ -85,18 +85,15 @@ html {
   background: var(--color-bg-page);
   border: 0;
   opacity: 0;
-  transition:
-    opacity var(--duration-exit) ease-out,
-    display var(--duration-exit) allow-discrete,
-    overlay var(--duration-exit) allow-discrete;
+  transition: opacity var(--duration-exit) ease-out;
 }
 
-.nav-sheet[open] {
+.nav-sheet[open]:not([data-closing]) {
   opacity: 1;
 }
 
 @starting-style {
-  .nav-sheet[open] {
+  .nav-sheet[open]:not([data-closing]) {
     opacity: 0;
   }
 }
