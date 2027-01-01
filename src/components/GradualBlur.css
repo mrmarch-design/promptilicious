@@ -8,6 +8,7 @@
 
 .gradual-blur-layers {
   --blur-height: 96px;
+  --solid-edge: linear-gradient(to bottom, var(--color-bg-page) 30%, transparent);
 
   height: 100%;
 }
@@ -19,10 +20,15 @@
   height: var(--blur-height);
 }
 
-/* Fade to the page color so white text stays readable over bright textures. */
+/*
+ * Fade to the page color so white text stays readable over bright textures. The top edge is
+ * solid, because in-app browsers (X, for example) blur the white behind the page into it.
+ */
 .gradual-blur-layers::after {
   content: '';
-  background: linear-gradient(to top, transparent, var(--color-backdrop) 48px);
+  background:
+    var(--solid-edge),
+    linear-gradient(to top, transparent, var(--color-backdrop) 48px);
 }
 
 /*
@@ -35,9 +41,11 @@
  *   the edge (see NavBar.css).
  * - Pinned elements are cut off at the status bar, except sticky ones in a parent with its own
  *   compositing layer. So the outer box spans the page with a transform, and the inner sticks.
+ *
+ * Not for in-app browsers, where the page ends below the status bar. See markSafari.ts.
  */
 @supports (-webkit-touch-callout: none) {
-  .gradual-blur {
+  :root[data-safari] .gradual-blur {
     --box-height: 120lvh;
 
     position: absolute;
@@ -46,8 +54,9 @@
     transform: translateZ(0);
   }
 
-  .gradual-blur-layers {
+  :root[data-safari] .gradual-blur-layers {
     --blur-height: 160px; /* 64px more, for the status bar */
+    --solid-edge: none; /* would hide the page behind the status bar */
 
     position: sticky;
     top: calc(96px - var(--box-height));
